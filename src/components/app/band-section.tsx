@@ -77,13 +77,6 @@ const members = [
     bio:
       'Natural de El Puerto de Santa María. Violinista con más de 17 años de formación clásica: experiencia como concertino y solista en orquesta de Granada, además de un intenso trabajo para distintas agrupaciones de música de cámara en Gante, Bélgica. Todo ello manteniendo el gusto por lo folklórico y las fuentes musicales alternativas en bandas sonoras de películas y videojuegos.',
   },
-  {
-    name: 'Paco Pantión',
-    instrument: 'Guitarra eléctrica',
-    imageUrl: withBasePath('/fotos/Paco_Pantion.png'),
-    bio:
-      'Natural de San Fernando. Guitarrista solista y de sesión, blues y rock clásico, en diferentes formaciones en Cádiz. Ha participado en numerosos proyectos y actuado en escenarios como Got Talent España y Concert Music Festival (Chiclana) además de grabaciones de estudio para artistas emergentes.',
-  },
 ];
 
 const collaborators = [
@@ -98,14 +91,24 @@ const collaborators = [
     imageUrl: withBasePath('/fotos/colaboradores/Gema_Gallardo.png'),
   },
   {
-    name: 'Guillermo Cordero',
-    instrument: 'Violín',
-    imageUrl: withBasePath('/fotos/colaboradores/Guillermo_Cordero.png'),
-  },
-  {
     name: 'Rayanna Townsend',
     instrument: 'Vocalista',
     imageUrl: withBasePath('/fotos/colaboradores/Rayanna_Townsend.jpeg'),
+  },
+];
+
+const formerMembers = [
+  {
+    name: 'Paco Pantión',
+    instrument: 'Guitarra eléctrica',
+    imageUrl: withBasePath('/fotos/Paco_Pantion.png'),
+    bio:
+      'Natural de San Fernando. Guitarrista solista y de sesión, blues y rock clásico, en diferentes formaciones en Cádiz. Ha participado en numerosos proyectos y actuado en escenarios como Got Talent España y Concert Music Festival (Chiclana) además de grabaciones de estudio para artistas emergentes.',
+  },
+  {
+    name: 'Guillermo Cordero',
+    instrument: 'Violín',
+    imageUrl: withBasePath('/fotos/colaboradores/Guillermo_Cordero.png'),
   },
 ];
 
@@ -123,9 +126,11 @@ const guests = [
 ];
 
 export function BandSection() {
-  const [activeGroup, setActiveGroup] = useState<'colaboradores' | 'invitados' | null>(null);
+  const [activeGroup, setActiveGroup] = useState<'colaboradores' | 'invitados' | 'exmiembros' | null>(null);
   const visibleMembers =
-    activeGroup === 'colaboradores' ? collaborators : activeGroup === 'invitados' ? guests : [];
+    activeGroup === 'colaboradores' ? collaborators
+      : activeGroup === 'invitados' ? guests
+      : activeGroup === 'exmiembros' ? formerMembers : [];
 
   return (
     <section
@@ -210,7 +215,7 @@ export function BandSection() {
         <div className="mt-12 md:mt-16 border-t border-[#d6b25a]/40 pt-10">
           <div className="text-center space-y-3">
             <h3 className="text-2xl md:text-3xl font-semibold text-[#f5eee3]">
-              Colaboradores e invitados
+              Colaboradores, invitados y Exmiembros
             </h3>
             <div className="flex flex-wrap justify-center gap-3">
               <button
@@ -240,6 +245,20 @@ export function BandSection() {
                 aria-pressed={activeGroup === 'invitados'}
               >
                 Músicos invitados
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveGroup((current) => (current === 'exmiembros' ? null : 'exmiembros'))
+                }
+                className={`px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
+                  activeGroup === 'exmiembros'
+                    ? 'bg-[#d6b25a] text-[#2b1c12] border-[#d6b25a]'
+                    : 'text-[#f5eee3] border-[#d6b25a]/60 hover:bg-[#d6b25a]/10'
+                }`}
+                aria-pressed={activeGroup === 'exmiembros'}
+              >
+                Exmiembros
               </button>
             </div>
           </div>

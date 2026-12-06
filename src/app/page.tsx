@@ -1,3 +1,4 @@
+import { ConcertBanner } from '@/components/app/concert-banner';
 import { Header } from "@/components/app/header";
 import { HeroSection } from "@/components/app/hero-section";
 import { BandSection } from "@/components/app/band-section";
@@ -14,19 +15,7 @@ export default function Home() {
   return (
     <div id="top" className="flex flex-col min-h-dvh bg-background">
       <Header />
-      <div className="bg-[#0a0a0a] px-4 py-2 shadow-lg sm:px-6 sm:py-3">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 text-left sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs font-medium text-amber-300 sm:text-base">
-            HOY · 23:30 h · Garrett &amp; Band en Saint Patrick&apos;s Tavern · La Barrosa, Chiclana
-          </p>
-          <a
-            href="#eventos"
-            className="inline-flex items-center justify-center rounded-none bg-primary px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground hover:bg-primary/90 sm:px-4 sm:py-2 sm:text-xs"
-          >
-            Entrada libre
-          </a>
-        </div>
-      </div>
+      <ConcertBanner />
       <main>
         <HeroSection />
         <section className="py-10 md:py-16 bg-background">
